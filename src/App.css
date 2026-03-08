@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-color: #f7f9fa;
+  --card-bg: #ffffff;
+  --text-main: #2b2c34;
+  --text-muted: #9ba1a6;
+  --accent: #2563eb;
+  --border-color: #e5e7eb;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.zen-container {
+  width: 100%;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.zen-card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  padding: 40px;
+  transition: all 0.3s ease;
+}
+
+.zen-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 30px 0;
+  color: var(--text-main);
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.zen-input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid var(--border-color);
+  padding: 12px 0;
+  font-size: 16px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+  background: transparent;
+  outline: none;
+  transition: border-color 0.3s ease;
+  margin-bottom: 30px;
+}
+
+.zen-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.zen-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.zen-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 200px;
+}
+
+.zen-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 40px;
+  font-size: 15px;
+}
+
+.zen-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  transition: opacity 0.3s ease;
+}
+
+.zen-item.completed {
+  opacity: 0.5;
+}
+
+.zen-checkbox-container {
+  display: block;
+  position: relative;
+  padding-left: 32px;
+  cursor: pointer;
+  font-size: 22px;
+  user-select: none;
+}
+
+.zen-checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.zen-checkmark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 20px;
+  width: 20px;
+  background-color: transparent;
+  border: 2.5px solid var(--border-color);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.zen-checkbox-container:hover input~.zen-checkmark {
+  border-color: var(--text-muted);
+}
+
+.zen-checkbox-container input:checked~.zen-checkmark {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.zen-checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.zen-checkbox-container input:checked~.zen-checkmark:after {
+  display: block;
+}
+
+.zen-checkbox-container .zen-checkmark:after {
+  left: 6px;
+  top: 2px;
+  width: 4px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.zen-text {
+  flex-grow: 1;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-main);
+  transition: all 0.3s ease;
+  word-break: break-word;
+}
+
+.zen-item.completed .zen-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.zen-delete {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 24px;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s ease;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zen-item:hover .zen-delete {
+  opacity: 1;
+}
+
+.zen-delete:hover {
+  transform: scale(1.1);
+}
+
+.zen-footer {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .zen-card {
+    padding: 30px 20px;
+    border-radius: 16px;
+  }
+
+  .zen-delete {
+    opacity: 1;
+  }
+
+  .zen-container {
+    padding: 20px 10px;
+  }
+}
